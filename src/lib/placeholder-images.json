@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Graduates celebrating graduation",
-      "imageUrl": "https://picsum.photos/seed/grad1/1200/600",
-      "imageHint": "graduation students"
+      "description": "Professional recruitment office setting",
+      "imageUrl": "https://picsum.photos/seed/indima/1200/600",
+      "imageHint": "office workspace"
     },
     {
       "id": "company-logo-1",
@@ -20,9 +20,15 @@
     },
     {
       "id": "candidate-avatar-1",
-      "description": "Graduate candidate profile picture",
+      "description": "Candidate profile picture",
       "imageUrl": "https://picsum.photos/seed/cand1/150/150",
       "imageHint": "professional portrait"
+    },
+    {
+      "id": "indima-logo",
+      "description": "Indima Recruitment Logo",
+      "imageUrl": "https://picsum.photos/seed/indima-logo/200/200",
+      "imageHint": "corporate logo"
     }
   ]
 }

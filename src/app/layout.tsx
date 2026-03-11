@@ -1,12 +1,11 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { Navigation } from '@/components/Navigation';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'GradLink | Bridging the Gap Between Graduates and Employers',
-  description: 'GradLink is an AI-powered platform designed to connect recent graduates with top-tier employment opportunities.',
+  title: 'Indima Recruitment | Empowering Careers, Connecting Talent',
+  description: 'Indima Recruitment is an AI-powered platform designed to connect recent graduates with top-tier employment opportunities and empower organizations with verified talent.',
 };
 
 export default function RootLayout({
@@ -46,31 +45,31 @@ export default function RootLayout({
                       <rect width="20" height="14" x="2" y="6" rx="2" />
                     </svg>
                   </div>
-                  <span>GradLink</span>
+                  <span>Indima</span>
                 </div>
                 <p className="text-muted-foreground max-w-sm">
-                  Connecting the next generation of talent with forward-thinking companies. Empowering graduates to launch their careers with confidence.
+                  Indima Recruitment: Cultivating professional growth by connecting high-potential graduates with forward-thinking employers.
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold mb-4 text-primary">For Graduates</h4>
+                <h4 className="font-semibold mb-4 text-primary">For Candidates</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li><a href="/jobs" className="hover:text-accent transition-colors">Browse Jobs</a></li>
-                  <li><a href="/dashboard/graduate" className="hover:text-accent transition-colors">Profile Management</a></li>
-                  <li><a href="#" className="hover:text-accent transition-colors">Career Advice</a></li>
+                  <li><a href="/dashboard/graduate" className="hover:text-accent transition-colors">Candidate Portal</a></li>
+                  <li><a href="#" className="hover:text-accent transition-colors">Career Resources</a></li>
                 </ul>
               </div>
               <div>
                 <h4 className="font-semibold mb-4 text-primary">For Employers</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><a href="/dashboard/employer" className="hover:text-accent transition-colors">Post a Job</a></li>
-                  <li><a href="#" className="hover:text-accent transition-colors">Talent Solutions</a></li>
-                  <li><a href="#" className="hover:text-accent transition-colors">Pricing Plans</a></li>
+                  <li><a href="/dashboard/employer" className="hover:text-accent transition-colors">Post an Opening</a></li>
+                  <li><a href="#" className="hover:text-accent transition-colors">Talent Sourcing</a></li>
+                  <li><a href="#" className="hover:text-accent transition-colors">Employer Solutions</a></li>
                 </ul>
               </div>
             </div>
             <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-              © {new Date().getFullYear()} GradLink. All rights reserved. Built for professional growth.
+              © {new Date().getFullYear()} Indima Recruitment. All rights reserved.
             </div>
           </div>
         </footer>

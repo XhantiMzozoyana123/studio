@@ -1,11 +1,11 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Briefcase, User, Building2, LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, Briefcase } from "lucide-react";
+import Image from "next/image";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -20,8 +20,10 @@ export function Navigation() {
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2 font-headline font-bold text-2xl text-primary">
-            <Briefcase className="h-6 w-6 text-accent" />
-            <span>GradLink</span>
+            <div className="relative h-8 w-8 bg-accent rounded-lg flex items-center justify-center">
+              <span className="text-white text-lg">I</span>
+            </div>
+            <span>Indima</span>
           </Link>
           
           {!isLandingPage && (
@@ -42,7 +44,7 @@ export function Navigation() {
                   pathname.startsWith("/dashboard/graduate") ? "text-primary" : "text-muted-foreground"
                 )}
               >
-                Graduate Portal
+                Candidate Portal
               </Link>
               <Link
                 href="/dashboard/employer"
@@ -64,7 +66,7 @@ export function Navigation() {
                 <Link href="/login">Sign In</Link>
               </Button>
               <Button asChild className="bg-primary hover:bg-primary/90">
-                <Link href="/register">Join Now</Link>
+                <Link href="/register">Join Indima</Link>
               </Button>
             </>
           ) : (
