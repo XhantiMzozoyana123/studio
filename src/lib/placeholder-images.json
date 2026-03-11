@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Graduates celebrating graduation",
+      "imageUrl": "https://picsum.photos/seed/grad1/1200/600",
+      "imageHint": "graduation students"
+    },
+    {
+      "id": "company-logo-1",
+      "description": "Tech company logo",
+      "imageUrl": "https://picsum.photos/seed/tech1/100/100",
+      "imageHint": "technology logo"
+    },
+    {
+      "id": "company-logo-2",
+      "description": "Finance company logo",
+      "imageUrl": "https://picsum.photos/seed/fin1/100/100",
+      "imageHint": "finance logo"
+    },
+    {
+      "id": "candidate-avatar-1",
+      "description": "Graduate candidate profile picture",
+      "imageUrl": "https://picsum.photos/seed/cand1/150/150",
+      "imageHint": "professional portrait"
+    }
+  ]
 }
