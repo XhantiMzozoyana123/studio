@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, LogOut, Briefcase } from "lucide-react";
-import Image from "next/image";
+import { LayoutDashboard, LogOut } from "lucide-react";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -21,9 +20,9 @@ export function Navigation() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2 font-headline font-bold text-2xl text-primary">
             <div className="relative h-8 w-8 bg-accent rounded-lg flex items-center justify-center">
-              <span className="text-white text-lg">I</span>
+              <span className="text-white text-lg font-bold">I</span>
             </div>
-            <span>Indima</span>
+            <span>Indima Gradlink</span>
           </Link>
           
           {!isLandingPage && (
@@ -66,7 +65,7 @@ export function Navigation() {
                 <Link href="/login">Sign In</Link>
               </Button>
               <Button asChild className="bg-primary hover:bg-primary/90">
-                <Link href="/register">Join Indima</Link>
+                <Link href="/register">Join Gradlink</Link>
               </Button>
             </>
           ) : (

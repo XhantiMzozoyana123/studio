@@ -43,7 +43,7 @@ export default function Home() {
               Recruitment Rooted in <span className="text-accent">Excellence</span>.
             </h1>
             <p className="text-xl md:text-2xl text-blue-50 mb-8 max-w-2xl leading-relaxed opacity-90">
-              Indima Recruitment bridges the gap between high-potential graduates and visionary employers using intelligent matching.
+              Indima Gradlink bridges the gap between high-potential graduates and visionary employers using intelligent matching.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-lg py-7 px-8 rounded-xl" asChild>
@@ -61,7 +61,7 @@ export default function Home() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary mb-4">The Indima Advantage</h2>
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary mb-4">The Gradlink Advantage</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">We use advanced AI to ensure that every placement is a perfect cultural and professional fit.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -101,7 +101,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="bg-secondary/30 rounded-3xl p-8 md:p-16 border border-border flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl">
-              <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary mb-6">Join the Indima network today</h2>
+              <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary mb-6">Join the Gradlink network today</h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
@@ -137,7 +137,7 @@ export default function Home() {
               <ShieldCheck className="h-6 w-6" /> INDIMA
             </div>
             <div className="flex items-center gap-2 font-bold text-2xl text-slate-500">
-              <Zap className="h-6 w-6" /> SPEEDFLOW
+              <Zap className="h-6 w-6" /> GRADLINK
             </div>
             <div className="flex items-center gap-2 font-bold text-2xl text-slate-500">
               <Users className="h-6 w-6" /> GLOBALNET

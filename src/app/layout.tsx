@@ -4,8 +4,8 @@ import { Navigation } from '@/components/Navigation';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Indima Recruitment | Empowering Careers, Connecting Talent',
-  description: 'Indima Recruitment is an AI-powered platform designed to connect recent graduates with top-tier employment opportunities and empower organizations with verified talent.',
+  title: 'Indima Gradlink | Empowering Careers, Connecting Talent',
+  description: 'Indima Gradlink is an AI-powered platform designed to connect recent graduates with top-tier employment opportunities and empower organizations with verified talent.',
 };
 
 export default function RootLayout({
@@ -45,10 +45,10 @@ export default function RootLayout({
                       <rect width="20" height="14" x="2" y="6" rx="2" />
                     </svg>
                   </div>
-                  <span>Indima</span>
+                  <span>Indima Gradlink</span>
                 </div>
                 <p className="text-muted-foreground max-w-sm">
-                  Indima Recruitment: Cultivating professional growth by connecting high-potential graduates with forward-thinking employers.
+                  Indima Gradlink: Cultivating professional growth by connecting high-potential graduates with forward-thinking employers.
                 </p>
               </div>
               <div>
@@ -69,7 +69,7 @@ export default function RootLayout({
               </div>
             </div>
             <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Indima Recruitment. All rights reserved.
+              © {new Date().getFullYear()} Indima Gradlink. All rights reserved.
             </div>
           </div>
         </footer>

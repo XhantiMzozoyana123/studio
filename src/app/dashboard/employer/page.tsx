@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { 
   Tabs, 
   TabsContent, 
@@ -11,15 +11,9 @@ import {
 import { 
   Card, 
   CardContent, 
-  CardDescription, 
-  CardHeader, 
-  CardTitle,
-  CardFooter
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { 
   Plus, 
   Users, 
@@ -30,7 +24,6 @@ import {
   Clock,
   Sparkles,
   ExternalLink,
-  ChevronRight,
   Filter
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -68,8 +61,8 @@ const MOCK_CANDIDATES = [
 ];
 
 export default function EmployerDashboard() {
-  const [postings, setPostings] = useState(MOCK_JOB_POSTINGS);
-  const [candidates, setCandidates] = useState(MOCK_CANDIDATES);
+  const [postings] = useState(MOCK_JOB_POSTINGS);
+  const [candidates] = useState(MOCK_CANDIDATES);
   const [aiRecommendations, setAiRecommendations] = useState<EmployerCandidateRecommendationOutput | null>(null);
   const [loadingAi, setLoadingAi] = useState(false);
 
@@ -109,7 +102,7 @@ export default function EmployerDashboard() {
             <Building2 className="h-8 w-8" />
           </div>
           <div>
-            <h1 className="text-3xl font-headline font-bold text-primary">TechCorp Portal</h1>
+            <h1 className="text-3xl font-headline font-bold text-primary">Gradlink Portal</h1>
             <p className="text-muted-foreground">Organization Dashboard • Enterprise Plan</p>
           </div>
         </div>
@@ -120,28 +113,28 @@ export default function EmployerDashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <Card className="border-none shadow-sm rounded-2xl bg-white">
-          <CardContent className="p-6">
+          <div className="p-6">
             <p className="text-sm font-medium text-muted-foreground mb-1">Active Roles</p>
             <h3 className="text-3xl font-bold text-primary">04</h3>
-          </CardContent>
+          </div>
         </Card>
         <Card className="border-none shadow-sm rounded-2xl bg-white">
-          <CardContent className="p-6">
+          <div className="p-6">
             <p className="text-sm font-medium text-muted-foreground mb-1">Total Applicants</p>
             <h3 className="text-3xl font-bold text-primary">82</h3>
-          </CardContent>
+          </div>
         </Card>
         <Card className="border-none shadow-sm rounded-2xl bg-white">
-          <CardContent className="p-6">
+          <div className="p-6">
             <p className="text-sm font-medium text-muted-foreground mb-1">Shortlisted</p>
             <h3 className="text-3xl font-bold text-green-600">14</h3>
-          </CardContent>
+          </div>
         </Card>
         <Card className="border-none shadow-sm rounded-2xl bg-white">
-          <CardContent className="p-6">
+          <div className="p-6">
             <p className="text-sm font-medium text-muted-foreground mb-1">Time to Hire</p>
             <h3 className="text-3xl font-bold text-accent">18d</h3>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
@@ -160,9 +153,9 @@ export default function EmployerDashboard() {
 
         <TabsContent value="jobs">
           <div className="space-y-4">
-            {postings.map((job, idx) => (
+            {postings.map((job) => (
               <Card key={job.id} className="border-none shadow-sm rounded-2xl overflow-hidden hover:shadow-md transition-all">
-                <CardContent className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="text-xl font-bold text-primary">{job.title}</h3>
@@ -177,7 +170,7 @@ export default function EmployerDashboard() {
                     <Button variant="outline" className="rounded-xl border-slate-200">Manage Pipeline</Button>
                     <Button variant="ghost" size="icon" className="rounded-xl"><ExternalLink className="h-4 w-4" /></Button>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </div>
@@ -196,7 +189,7 @@ export default function EmployerDashboard() {
             </div>
             {candidates.map(candidate => (
               <Card key={candidate.id} className="border-none shadow-sm rounded-2xl overflow-hidden bg-white">
-                <CardContent className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="flex items-center gap-4">
                     <div className="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden relative">
                        <Image 
@@ -226,7 +219,7 @@ export default function EmployerDashboard() {
                     </div>
                     <Button variant="outline" className="rounded-xl">View Profile</Button>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </div>
@@ -261,7 +254,7 @@ export default function EmployerDashboard() {
               </div>
             </div>
 
-            <CardContent className="p-8">
+            <div className="p-8">
               {loadingAi ? (
                 <div className="flex flex-col items-center justify-center py-12">
                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent mb-4"></div>
@@ -309,7 +302,7 @@ export default function EmployerDashboard() {
                   <p className="text-lg">Select a job posting above to see AI-recommended candidates who perfectly fit your requirements.</p>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
       </Tabs>
