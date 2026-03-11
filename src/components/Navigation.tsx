@@ -1,18 +1,38 @@
+
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, Loader2 } from "lucide-react";
+import { useUser, useAuth } from "@/firebase";
+import { signOut } from "firebase/auth";
+import { useState } from "react";
 
 export function Navigation() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const isAuthPage = pathname === "/login" || pathname === "/register";
   const isLandingPage = pathname === "/";
 
   if (isAuthPage) return null;
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await signOut(auth);
+      router.push("/");
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -25,7 +45,7 @@ export function Navigation() {
             <span>Indima Gradlink</span>
           </Link>
           
-          {!isLandingPage && (
+          {(user || !isLandingPage) && (
             <div className="hidden md:flex items-center gap-4 ml-4">
               <Link
                 href="/jobs"
@@ -59,7 +79,9 @@ export function Navigation() {
         </div>
 
         <div className="flex items-center gap-4">
-          {isLandingPage ? (
+          {isUserLoading ? (
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+          ) : !user ? (
             <>
               <Button variant="ghost" asChild>
                 <Link href="/login">Sign In</Link>
@@ -79,11 +101,20 @@ export function Navigation() {
                   <LayoutDashboard className="h-5 w-5" />
                 </div>
               </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link href="/">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Logout
-                </Link>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+              >
+                {isLoggingOut ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Logout
+                  </>
+                )}
               </Button>
             </>
           )}

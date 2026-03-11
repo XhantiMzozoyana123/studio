@@ -1,15 +1,93 @@
+
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShieldCheck, User, Building2, CheckCircle2 } from "lucide-react";
-import { useState } from "react";
+import { ShieldCheck, User, Building2, CheckCircle2, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useAuth, useFirestore, useUser, initiateEmailSignUp, setDocumentNonBlocking } from "@/firebase";
+import { doc } from "firebase/firestore";
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const { auth, firestore } = { auth: useAuth(), firestore: useFirestore() };
+  const { user } = useUser();
+  
   const [userType, setUserType] = useState<"graduate" | "employer" | null>(null);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    extra: "", // university for graduate, companyName for employer
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [isProfileCreating, setIsProfileCreating] = useState(false);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
+
+  const handleRegister = async () => {
+    if (!formData.email || !formData.password || !userType) return;
+    
+    setIsLoading(true);
+    try {
+      initiateEmailSignUp(auth, formData.email, formData.password);
+      // The profile creation is handled in the useEffect below when 'user' state changes
+      setIsProfileCreating(true);
+    } catch (error) {
+      console.error("Registration error:", error);
+      setIsLoading(false);
+      setIsProfileCreating(false);
+    }
+  };
+
+  useEffect(() => {
+    if (user && isProfileCreating && firestore && userType) {
+      const timestamp = new Date().toISOString();
+      
+      if (userType === "graduate") {
+        const profileRef = doc(firestore, "graduateProfiles", user.uid);
+        const profileData = {
+          id: user.uid,
+          userId: user.uid,
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          headline: `Graduate from ${formData.extra}`,
+          summary: "New graduate looking for opportunities.",
+          location: "Not set",
+          skills: [],
+          resumeUrl: "https://example.com/placeholder-resume.pdf",
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        };
+        setDocumentNonBlocking(profileRef, profileData, { merge: true });
+        router.push("/dashboard/graduate");
+      } else {
+        const profileRef = doc(firestore, "employerProfiles", user.uid);
+        const profileData = {
+          id: user.uid,
+          userId: user.uid,
+          companyName: formData.extra,
+          industry: "Technology",
+          headquartersLocation: "Not set",
+          websiteUrl: "https://example.com",
+          description: "A forward-thinking company.",
+          contactEmail: formData.email,
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        };
+        setDocumentNonBlocking(profileRef, profileData, { merge: true });
+        router.push("/dashboard/employer");
+      }
+    }
+  }, [user, isProfileCreating, firestore, userType, formData, router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12">
@@ -76,42 +154,53 @@ export default function RegisterPage() {
                 <CardTitle className="text-2xl">Register as {userType === 'graduate' ? 'Graduate' : 'Employer'}</CardTitle>
                 <CardDescription>Please fill in your details below</CardDescription>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setUserType(null)} className="text-accent">Change type</Button>
+              <Button variant="ghost" size="sm" onClick={() => setUserType(null)} className="text-accent" disabled={isLoading}>Change type</Button>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>
-                  <Input id="firstName" placeholder="John" className="rounded-xl h-12" />
+                  <Input id="firstName" value={formData.firstName} onChange={handleInputChange} placeholder="John" className="rounded-xl h-12" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="lastName">Last Name</Label>
-                  <Input id="lastName" placeholder="Doe" className="rounded-xl h-12" />
+                  <Input id="lastName" value={formData.lastName} onChange={handleInputChange} placeholder="Doe" className="rounded-xl h-12" required />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email address</Label>
-                <Input id="email" type="email" placeholder="john@example.com" className="rounded-xl h-12" />
+                <Input id="email" type="email" value={formData.email} onChange={handleInputChange} placeholder="john@example.com" className="rounded-xl h-12" required />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Create Password</Label>
-                <Input id="password" type="password" className="rounded-xl h-12" />
+                <Input id="password" type="password" value={formData.password} onChange={handleInputChange} className="rounded-xl h-12" required />
               </div>
               
               {userType === 'graduate' ? (
                 <div className="space-y-2">
-                  <Label htmlFor="university">University / Institution</Label>
-                  <Input id="university" placeholder="Global Tech University" className="rounded-xl h-12" />
+                  <Label htmlFor="extra">University / Institution</Label>
+                  <Input id="extra" value={formData.extra} onChange={handleInputChange} placeholder="Global Tech University" className="rounded-xl h-12" required />
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <Label htmlFor="companyName">Company Name</Label>
-                  <Input id="companyName" placeholder="TechNova Solutions" className="rounded-xl h-12" />
+                  <Label htmlFor="extra">Company Name</Label>
+                  <Input id="extra" value={formData.extra} onChange={handleInputChange} placeholder="TechNova Solutions" className="rounded-xl h-12" required />
                 </div>
               )}
 
-              <Button className="w-full bg-primary hover:bg-primary/90 rounded-xl h-14 text-lg font-bold">
-                Complete Registration
+              <Button 
+                onClick={handleRegister} 
+                disabled={isLoading}
+                className="w-full bg-primary hover:bg-primary/90 rounded-xl h-14 text-lg font-bold"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    Creating Account...
+                  </>
+                ) : (
+                  "Complete Registration"
+                )}
               </Button>
             </CardContent>
             <CardFooter className="flex flex-col gap-4 border-t bg-slate-50/50 p-6">
