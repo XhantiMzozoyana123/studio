@@ -46,7 +46,7 @@ export default function Home() {
               Indima Gradlink bridges the gap between high-potential graduates and visionary employers using intelligent matching.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-lg py-7 px-8 rounded-xl" asChild>
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-lg py-7 px-8 rounded-xl shadow-xl" asChild>
                 <Link href="/dashboard/graduate">I'm a Candidate</Link>
               </Button>
               <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 font-semibold text-lg py-7 px-8 rounded-xl" asChild>
