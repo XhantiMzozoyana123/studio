@@ -1,14 +1,20 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, LogOut, Loader2 } from "lucide-react";
+import { LayoutDashboard, LogOut, Loader2, Menu } from "lucide-react";
 import { useUser, useAuth } from "@/firebase";
 import { signOut } from "firebase/auth";
 import { useState } from "react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -18,7 +24,6 @@ export function Navigation() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const isAuthPage = pathname === "/login" || pathname === "/register";
-  const isLandingPage = pathname === "/";
 
   if (isAuthPage) return null;
 
@@ -34,6 +39,12 @@ export function Navigation() {
     }
   };
 
+  const navLinks = [
+    { href: "/jobs", label: "Find Jobs" },
+    { href: "/dashboard/graduate", label: "Candidate Portal" },
+    { href: "/dashboard/employer", label: "Employer Portal" },
+  ];
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
@@ -42,57 +53,40 @@ export function Navigation() {
             <div className="relative h-8 w-8 bg-accent rounded-lg flex items-center justify-center">
               <span className="text-white text-lg font-bold">I</span>
             </div>
-            <span>Indima Gradlink</span>
+            <span className="hidden sm:inline">Indima Gradlink</span>
           </Link>
           
-          {(user || !isLandingPage) && (
-            <div className="hidden md:flex items-center gap-4 ml-4">
+          <div className="hidden md:flex items-center gap-6 ml-4">
+            {navLinks.map((link) => (
               <Link
-                href="/jobs"
+                key={link.href}
+                href={link.href}
                 className={cn(
                   "text-sm font-medium transition-colors hover:text-primary",
-                  pathname.startsWith("/jobs") ? "text-primary" : "text-muted-foreground"
+                  pathname.startsWith(link.href) ? "text-primary" : "text-muted-foreground"
                 )}
               >
-                Find Jobs
+                {link.label}
               </Link>
-              <Link
-                href="/dashboard/graduate"
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  pathname.startsWith("/dashboard/graduate") ? "text-primary" : "text-muted-foreground"
-                )}
-              >
-                Candidate Portal
-              </Link>
-              <Link
-                href="/dashboard/employer"
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  pathname.startsWith("/dashboard/employer") ? "text-primary" : "text-muted-foreground"
-                )}
-              >
-                Employer Portal
-              </Link>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {isUserLoading ? (
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           ) : !user ? (
-            <>
-              <Button variant="ghost" asChild>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="sm" asChild className="hidden sm:flex">
                 <Link href="/login">Sign In</Link>
               </Button>
-              <Button asChild className="bg-primary hover:bg-primary/90">
-                <Link href="/register">Join Gradlink</Link>
+              <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-xs sm:text-sm">
+                <Link href="/register">Join Now</Link>
               </Button>
-            </>
+            </div>
           ) : (
-            <>
-              <Button variant="ghost" size="icon" title="Notifications">
+            <div className="flex items-center gap-2 sm:gap-4">
+              <Button variant="ghost" size="icon" className="hidden sm:flex" title="Notifications">
                 <div className="relative">
                   <span className="absolute -top-1 -right-1 flex h-3 w-3">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
@@ -106,18 +100,57 @@ export function Navigation() {
                 size="sm" 
                 onClick={handleLogout}
                 disabled={isLoggingOut}
+                className="text-xs sm:text-sm"
               >
                 {isLoggingOut ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <>
                     <LogOut className="mr-2 h-4 w-4" />
-                    Logout
+                    <span className="hidden sm:inline">Logout</span>
                   </>
                 )}
               </Button>
-            </>
+            </div>
           )}
+
+          {/* Mobile Menu */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetHeader>
+                <SheetTitle className="text-left text-primary font-bold">Indima Gradlink</SheetTitle>
+              </SheetHeader>
+              <div className="flex flex-col gap-4 mt-8">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "text-lg font-medium p-2 rounded-lg hover:bg-slate-100 transition-colors",
+                      pathname.startsWith(link.href) ? "text-primary bg-primary/5" : "text-slate-600"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                {!user && (
+                  <div className="grid grid-cols-2 gap-4 mt-4">
+                    <Button variant="outline" asChild>
+                      <Link href="/login">Sign In</Link>
+                    </Button>
+                    <Button asChild>
+                      <Link href="/register">Register</Link>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </nav>
