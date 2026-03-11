@@ -1,0 +1,535 @@
+{
+  "entities": {
+    "GraduateProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GraduateProfile",
+      "type": "object",
+      "description": "Represents a graduate's professional profile, including their personal details, education, experience, and skills.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GraduateProfile entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the external authentication system's user ID, linking to the authenticated user. (Relationship: User 1:1 GraduateProfile)"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The graduate's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The graduate's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The primary email address of the graduate.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "The contact phone number of the graduate."
+        },
+        "headline": {
+          "type": "string",
+          "description": "A concise professional headline summarizing the graduate's profile (e.g., 'Recent Computer Science Graduate')."
+        },
+        "summary": {
+          "type": "string",
+          "description": "A brief biographical summary or professional objective for the graduate."
+        },
+        "location": {
+          "type": "string",
+          "description": "The current geographical location of the graduate."
+        },
+        "skills": {
+          "type": "array",
+          "description": "A list of professional skills the graduate possesses.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resumeUrl": {
+          "type": "string",
+          "description": "URL to the graduate's uploaded resume/CV.",
+          "format": "uri"
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "description": "URL to the graduate's online portfolio.",
+          "format": "uri"
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "description": "URL to the graduate's LinkedIn profile.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the graduate profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the graduate profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "firstName",
+        "lastName",
+        "email",
+        "headline",
+        "summary",
+        "location",
+        "skills",
+        "resumeUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Education": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Education",
+      "type": "object",
+      "description": "Represents an educational entry for a graduate, detailing their academic history.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Education entity."
+        },
+        "graduateProfileId": {
+          "type": "string",
+          "description": "Reference to the GraduateProfile this education entry belongs to. (Relationship: GraduateProfile 1:N Education)"
+        },
+        "institutionName": {
+          "type": "string",
+          "description": "The name of the educational institution."
+        },
+        "degree": {
+          "type": "string",
+          "description": "The degree obtained (e.g., 'Bachelor of Science', 'Master of Arts')."
+        },
+        "fieldOfStudy": {
+          "type": "string",
+          "description": "The specific field or major of study (e.g., 'Computer Science', 'Business Administration')."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date of the education period.",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date of the education period, or null if still studying.",
+          "format": "date"
+        },
+        "gpa": {
+          "type": "number",
+          "description": "The Grade Point Average (GPA) achieved."
+        },
+        "description": {
+          "type": "string",
+          "description": "Additional details about the education, such as relevant coursework or achievements."
+        }
+      },
+      "required": [
+        "id",
+        "graduateProfileId",
+        "institutionName",
+        "degree",
+        "fieldOfStudy",
+        "startDate"
+      ]
+    },
+    "Experience": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Experience",
+      "type": "object",
+      "description": "Represents a work or internship experience entry for a graduate.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Experience entity."
+        },
+        "graduateProfileId": {
+          "type": "string",
+          "description": "Reference to the GraduateProfile this experience entry belongs to. (Relationship: GraduateProfile 1:N Experience)"
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "The title of the position held."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "The name of the company or organization."
+        },
+        "location": {
+          "type": "string",
+          "description": "The geographical location of the job."
+        },
+        "employmentType": {
+          "type": "string",
+          "description": "The type of employment (e.g., 'Full-time', 'Part-time', 'Internship')."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date of the experience.",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date of the experience, or null if currently working there.",
+          "format": "date"
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of responsibilities and achievements in this role."
+        }
+      },
+      "required": [
+        "id",
+        "graduateProfileId",
+        "jobTitle",
+        "companyName",
+        "location",
+        "employmentType",
+        "startDate"
+      ]
+    },
+    "EmployerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EmployerProfile",
+      "type": "object",
+      "description": "Represents an employer's company profile and contact information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EmployerProfile entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the external authentication system's user ID, linking to the authenticated employer user. (Relationship: User 1:1 EmployerProfile)"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "The legal name of the company."
+        },
+        "industry": {
+          "type": "string",
+          "description": "The primary industry in which the company operates."
+        },
+        "headquartersLocation": {
+          "type": "string",
+          "description": "The main geographical location of the company's headquarters."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "The official website URL of the company.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description or overview of the company."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL to the company's logo image.",
+          "format": "uri"
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "The primary contact email for the employer.",
+          "format": "email"
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "The primary contact phone number for the employer."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the employer profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the employer profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "companyName",
+        "industry",
+        "headquartersLocation",
+        "websiteUrl",
+        "description",
+        "contactEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobPosting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "JobPosting",
+      "type": "object",
+      "description": "Represents a job opportunity posted by an employer for graduates.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the JobPosting entity."
+        },
+        "employerProfileId": {
+          "type": "string",
+          "description": "Reference to the EmployerProfile that created this job posting. (Relationship: EmployerProfile 1:N JobPosting)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The job title (e.g., 'Junior Software Engineer')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the job responsibilities and company culture."
+        },
+        "requirements": {
+          "type": "string",
+          "description": "A detailed list of required skills, qualifications, and experience for the job."
+        },
+        "location": {
+          "type": "string",
+          "description": "The physical or remote location of the job (e.g., 'Remote', 'New York, NY')."
+        },
+        "employmentType": {
+          "type": "string",
+          "description": "The type of employment (e.g., 'Full-time', 'Part-time', 'Internship')."
+        },
+        "industry": {
+          "type": "string",
+          "description": "The industry associated with the job posting."
+        },
+        "salaryRangeMin": {
+          "type": "number",
+          "description": "The minimum annual salary for the position."
+        },
+        "salaryRangeMax": {
+          "type": "number",
+          "description": "The maximum annual salary for the position."
+        },
+        "applicationDeadline": {
+          "type": "string",
+          "description": "The deadline for submitting applications for this job.",
+          "format": "date"
+        },
+        "postedAt": {
+          "type": "string",
+          "description": "Timestamp when the job posting was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the job posting was last updated.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the job posting (e.g., 'Open', 'Closed', 'Filled')."
+        }
+      },
+      "required": [
+        "id",
+        "employerProfileId",
+        "title",
+        "description",
+        "requirements",
+        "location",
+        "employmentType",
+        "industry",
+        "applicationDeadline",
+        "postedAt",
+        "updatedAt",
+        "status"
+      ]
+    },
+    "JobApplication": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "JobApplication",
+      "type": "object",
+      "description": "Represents a graduate's application to a specific job posting.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the JobApplication entity."
+        },
+        "graduateProfileId": {
+          "type": "string",
+          "description": "Reference to the GraduateProfile who submitted this application. (Relationship: GraduateProfile 1:N JobApplication)"
+        },
+        "jobPostingId": {
+          "type": "string",
+          "description": "Reference to the JobPosting this application is for. (Relationship: JobPosting 1:N JobApplication)"
+        },
+        "applicationDate": {
+          "type": "string",
+          "description": "Timestamp when the application was submitted.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the application (e.g., 'Submitted', 'Under Review', 'Interview Scheduled', 'Rejected', 'Hired')."
+        },
+        "coverLetterUrl": {
+          "type": "string",
+          "description": "URL to the submitted cover letter, if any.",
+          "format": "uri"
+        },
+        "resumeAttachedUrl": {
+          "type": "string",
+          "description": "URL to the specific resume attached for this application, if different from the profile's default resume.",
+          "format": "uri"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Internal notes by the employer regarding this application."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the job application record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the job application record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "graduateProfileId",
+        "jobPostingId",
+        "applicationDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/graduateProfiles/{graduateProfileId}",
+        "definition": {
+          "entityName": "GraduateProfile",
+          "schema": {
+            "$ref": "#/backend/entities/GraduateProfile"
+          },
+          "description": "Stores individual graduate profiles. The document ID '{graduateProfileId}' MUST be the Firebase Authentication UID of the graduate. The 'userId' field within the document must also match this UID. This structure ensures direct path-based ownership for simplified authorization.",
+          "params": [
+            {
+              "name": "graduateProfileId",
+              "description": "The Firebase Authentication UID of the graduate, which serves as both the document ID and the 'userId' for their profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/graduateProfiles/{graduateProfileId}/education/{educationId}",
+        "definition": {
+          "entityName": "Education",
+          "schema": {
+            "$ref": "#/backend/entities/Education"
+          },
+          "description": "Stores educational entries for a specific graduate profile. The 'graduateProfileId' from the parent path MUST be denormalized as 'graduateUserId' within each document to ensure Authorization Independence.",
+          "params": [
+            {
+              "name": "graduateProfileId",
+              "description": "The Firebase Authentication UID of the graduate, identifying the parent profile."
+            },
+            {
+              "name": "educationId",
+              "description": "Unique identifier for the education entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/graduateProfiles/{graduateProfileId}/experience/{experienceId}",
+        "definition": {
+          "entityName": "Experience",
+          "schema": {
+            "$ref": "#/backend/entities/Experience"
+          },
+          "description": "Stores work experience entries for a specific graduate profile. The 'graduateProfileId' from the parent path MUST be denormalized as 'graduateUserId' within each document to ensure Authorization Independence.",
+          "params": [
+            {
+              "name": "graduateProfileId",
+              "description": "The Firebase Authentication UID of the graduate, identifying the parent profile."
+            },
+            {
+              "name": "experienceId",
+              "description": "Unique identifier for the experience entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/employerProfiles/{employerProfileId}",
+        "definition": {
+          "entityName": "EmployerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/EmployerProfile"
+          },
+          "description": "Stores individual employer profiles. The document ID '{employerProfileId}' MUST be the Firebase Authentication UID of the employer. The 'userId' field within the document must also match this UID. This structure ensures direct path-based ownership for simplified authorization.",
+          "params": [
+            {
+              "name": "employerProfileId",
+              "description": "The Firebase Authentication UID of the employer, which serves as both the document ID and the 'userId' for their profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/jobPostings/{jobPostingId}",
+        "definition": {
+          "entityName": "JobPosting",
+          "schema": {
+            "$ref": "#/backend/entities/JobPosting"
+          },
+          "description": "Stores job opportunities posted by employers. The 'userId' of the employer who created the posting MUST be denormalized as 'employerUserId' within each document for Authorization Independence. The 'companyName' from the EmployerProfile should also be denormalized for efficient display.",
+          "params": [
+            {
+              "name": "jobPostingId",
+              "description": "Unique identifier for the job posting."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/jobApplications/{jobApplicationId}",
+        "definition": {
+          "entityName": "JobApplication",
+          "schema": {
+            "$ref": "#/backend/entities/JobApplication"
+          },
+          "description": "Stores applications submitted by graduates for job postings. The 'graduateProfileId' (applicant's UID) and the 'employerUserId' (owner of the job posting) MUST be denormalized within each document for Authorization Independence, allowing both parties to query and manage their respective applications securely. Also includes 'jobTitle' and 'companyName' for display without further lookups.",
+          "params": [
+            {
+              "name": "jobApplicationId",
+              "description": "Unique identifier for the job application."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for GradLink prioritizes security, scalability, and debuggability by adhering to the mandated design principles, especially Authorization Independence and Structural Segregation. This design allows for simple, robust, and easily debuggable security rules.\n\nAuthorization Independence (CRITICAL):\nThis is achieved primarily through strategic denormalization of authorization context. For user-specific subcollections like 'education' and 'experience' under 'graduateProfiles', the 'graduateUserId' (which is the Firebase Auth UID of the profile owner, and matches the parent's 'graduateProfileId' document ID) is explicitly denormalized into each 'Education' and 'Experience' document. This eliminates the need for 'get()' calls to the parent 'GraduateProfile' document in security rules, allowing atomic operations and simplifying rule logic to 'request.auth.uid == resource.data.graduateUserId'.\n\nSimilarly, 'JobPosting' documents, while broadly readable, include the 'employerUserId' field, denormalized from the 'EmployerProfile' at creation time. This ensures that only the rightful employer can modify their postings without 'get()' operations to their parent profile. Each 'JobPosting' document also denormalizes the 'companyName' for display, further reducing reads.\n\n'JobApplication' documents are designed as a top-level collection due to their many-to-many relationship nature. To manage access for both the graduate who applied and the employer who posted the job, both the 'graduateProfileId' (which is the applying graduate's UID) and the 'employerUserId' (denormalized from the 'JobPosting' at creation) are included in each 'JobApplication' document. This allows distinct read/write permissions for each party without complex lookups.\n\nQAPs (Rules are not Filters):\nSecure 'list' operations are supported through structural segregation and the inclusion of denormalized authorization fields:\n\n'graduateProfiles' and 'employerProfiles' are top-level collections where documents are directly keyed by the user's Firebase Auth UID. This makes 'list' operations for all users (e.g., employers searching graduates, graduates searching employers) simple while 'write' operations are strictly controlled by the 'request.auth.uid' matching the document ID.\n\n'jobPostings' are stored in a top-level collection. This allows all authenticated graduates to perform 'list' and 'read' operations efficiently without requiring ownership checks on the path. The denormalized 'employerUserId' field allows for efficient filtering by employers ('db.collection('jobPostings').where('employerUserId', '==', currentUser.uid)') and secures 'write' access.\n\n'jobApplications' are also a top-level collection. Denormalizing both 'graduateProfileId' (graduate's UID) and 'employerUserId' (employer's UID) enables secure and efficient 'list' operations for:\nGraduates to see \"my applications\" ('db.collection('jobApplications').where('graduateProfileId', '==', currentUser.uid)').\nEmployers to see \"applications to my jobs\" ('db.collection('jobApplications').where('employerUserId', '==', currentUser.uid)').\n\nStructural Segregation (Homogeneous Security Posture):\nEach collection ('graduateProfiles', 'employerProfiles', 'jobPostings', 'jobApplications', and subcollections like 'education', 'experience') holds documents with a consistent security posture. For example, all documents in '/graduateProfiles/{graduateProfileId}/education' require the same 'graduateProfileId' for modification. This simplifies security rules immensely, as logic does not need to differentiate between document types or access levels within a single collection.\n\nAccess Modeling & DBAC:\nPrivate Data: 'graduateProfiles/{graduateProfileId}' and 'employerProfiles/{employerProfileId}' are path-based and user-owned, where '{graduateProfileId}' and '{employerProfileId}' directly correspond to 'request.auth.uid'. This makes them effectively private for write operations, aligning with the \"Private Data: Path-Based ownership\" mandate.\n\nHierarchical Paths for User-Owned 1:N Data: 'education' and 'experience' are structured as subcollections of 'graduateProfiles', ensuring a clear ownership hierarchy for nested data, per the mandate.\n\nGlobal Roles (DBAC): Roles (graduate vs. employer) are implicitly defined by the *existence* of their respective profile documents ('/graduateProfiles/{uid}' or '/employerProfiles/{uid}'). Security rules can check for the existence of these documents or, more commonly, rely on the 'userId' field within the document matching 'request.auth.uid' for write access, and grant read access more broadly where appropriate.\n\nData Clarity and Predictability:\nConsistent naming conventions like 'graduateProfileId', 'employerProfileId', 'jobPostingId' are used as descriptive wildcards. 'status' fields are used for explicit state modeling, enhancing readability. Timestamps ('createdAt', 'updatedAt') and ownership fields are standard across relevant documents, supporting invariants. This radical consistency makes the database schema predictable and easier to manage."
+  }
+}

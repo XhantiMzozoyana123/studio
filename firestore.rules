@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * GradLink Security Rules
+     *
+     * PHILOSOPHY:
+     * This ruleset enforces a strict user-ownership model designed for a professional networking 
+     * and recruitment platform. It leverages "Authorization Independence" by ensuring that all 
+     * necessary IDs for security checks are denormalized directly onto the documents.
+     *
+     * DATA STRUCTURE:
+     * - /graduateProfiles/{uid}: Root profiles for graduates, keyed by Auth UID.
+     * - /graduateProfiles/{uid}/education & /experience: Sub-collections for graduate history.
+     * - /employerProfiles/{uid}: Root profiles for employers, keyed by Auth UID.
+     * - /jobPostings/{id}: Global collection of job opportunities.
+     * - /jobApplications/{id}: Global collection linking graduates to job postings.
+     *
+     * KEY DECISIONS:
+     * 1. Path-Based Ownership: User profiles are keyed by the Firebase Auth UID for direct authorization.
+     * 2. Denormalization for Performance: Fields like 'graduateUserId' and 'employerUserId' are 
+     *    required on documents to avoid costly get() calls during security evaluation.
+     * 3. Shared Access: Job applications allow read access to both the applicant (graduate) 
+     *    and the recruiter (employer) based on denormalized UIDs.
+     * 4. Prototyping Flexibility: While authorization is strictly enforced, data types and 
+     *    general schema shapes are not validated to allow for rapid iteration.
+     */
+
+    // --- Global Helper Functions ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the provided UID matches the authenticated user. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks if the authenticated user owns the existing document. */
+    function isExistingOwner(userId) {
+      return resource != null && request.auth.uid == userId;
+    }
+
+    /** @description Checks if the incoming data sets the authenticated user as the owner. */
+    function willBeOwner(userIdField) {
+      return request.resource.data[userIdField] == request.auth.uid;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for Graduate Profiles. Owned by the graduate.
+     * @path /graduateProfiles/{graduateProfileId}
+     * @allow get, list: if the user is signed in.
+     * @allow create: if the doc ID matches the user's UID and the userId field is correct.
+     * @deny write: if the user attempts to modify a profile that isn't their own.
+     * @principle Pattern 4: Self-Creation and Pattern 1: Ownership.
+     */
+    match /graduateProfiles/{graduateProfileId} {
+      allow get, list: if isSignedIn();
+      allow create: if isOwner(graduateProfileId) && request.resource.data.userId == graduateProfileId;
+      allow update: if isExistingOwner(graduateProfileId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(graduateProfileId);
+
+      /**
+       * @description Rules for Education entries under a profile.
+       * @path /graduateProfiles/{graduateProfileId}/education/{educationId}
+       * @allow create: if the parent profile belongs to the authenticated user.
+       * @deny create: if graduateUserId in data doesn't match the path or auth UID.
+       * @principle Relational integrity via denormalized ownership fields.
+       */
+      match /education/{educationId} {
+        allow get, list: if isSignedIn();
+        allow create: if isOwner(graduateProfileId) && request.resource.data.graduateUserId == graduateProfileId;
+        allow update: if isExistingOwner(resource.data.graduateUserId) && request.resource.data.graduateUserId == resource.data.graduateUserId;
+        allow delete: if isExistingOwner(resource.data.graduateUserId);
+      }
+
+      /**
+       * @description Rules for Experience entries under a profile.
+       * @path /graduateProfiles/{graduateProfileId}/experience/{experienceId}
+       * @allow write: if the authenticated user is the owner of the parent profile.
+       * @principle Structural segregation for nested user data.
+       */
+      match /experience/{experienceId} {
+        allow get, list: if isSignedIn();
+        allow create: if isOwner(graduateProfileId) && request.resource.data.graduateUserId == graduateProfileId;
+        allow update: if isExistingOwner(resource.data.graduateUserId) && request.resource.data.graduateUserId == resource.data.graduateUserId;
+        allow delete: if isExistingOwner(resource.data.graduateUserId);
+      }
+    }
+
+    /**
+     * @description Rules for Employer Profiles.
+     * @path /employerProfiles/{employerProfileId}
+     * @allow create: if the doc ID matches the UID.
+     * @deny update: if the userId field is changed.
+     * @principle Enforces immutability of the ownership link.
+     */
+    match /employerProfiles/{employerProfileId} {
+      allow get, list: if isSignedIn();
+      allow create: if isOwner(employerProfileId) && request.resource.data.userId == employerProfileId;
+      allow update: if isExistingOwner(employerProfileId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(employerProfileId);
+    }
+
+    /**
+     * @description Rules for Job Postings.
+     * @path /jobPostings/{jobPostingId}
+     * @allow create: if the user provides their own employerUserId.
+     * @allow update, delete: if the user is the employer who created the posting.
+     * @principle Pattern 5: Public Read with Owner-Only Writes.
+     */
+    match /jobPostings/{jobPostingId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && willBeOwner('employerUserId');
+      allow update: if isExistingOwner(resource.data.employerUserId) && request.resource.data.employerUserId == resource.data.employerUserId;
+      allow delete: if isExistingOwner(resource.data.employerUserId);
+    }
+
+    /**
+     * @description Rules for Job Applications.
+     * @path /jobApplications/{jobApplicationId}
+     * @allow get, list: if the user is the applicant (graduate) OR the job owner (employer).
+     * @allow create: if the user is the graduate applying.
+     * @deny create: if the user tries to apply on behalf of someone else.
+     * @principle Pattern 3: Shared Access (Closed Collaborators).
+     */
+    match /jobApplications/{jobApplicationId} {
+      allow get, list: if isSignedIn() && (request.auth.uid == resource.data.graduateProfileId || request.auth.uid == resource.data.employerUserId);
+      allow create: if isSignedIn() && willBeOwner('graduateProfileId');
+      allow update: if isSignedIn() && (isExistingOwner(resource.data.graduateProfileId) || isExistingOwner(resource.data.employerUserId));
+      allow delete: if isExistingOwner(resource.data.graduateProfileId);
+    }
+  }
+}
